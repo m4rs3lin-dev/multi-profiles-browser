@@ -1,0 +1,11 @@
+-keepattributes *Annotation*, InnerClasses, Signature
+-dontnote kotlinx.serialization.**
+-keepclassmembers class kotlinx.serialization.json.** { *** Companion; }
+-keepclasseswithmembers class kotlinx.serialization.json.** { kotlinx.serialization.KSerializer serializer(...); }
+-keep,includedescriptorclasses class app.profilebrowser.**$$serializer { *; }
+-keepclassmembers class app.profilebrowser.** { *** Companion; }
+-keepclasseswithmembers class app.profilebrowser.** { kotlinx.serialization.KSerializer serializer(...); }
+# Слот-активности и провайдеры объявлены в манифесте
+-keep class app.profilebrowser.slot.** { *; }
+-dontwarn com.google.errorprone.annotations.**
+-dontwarn javax.annotation.**

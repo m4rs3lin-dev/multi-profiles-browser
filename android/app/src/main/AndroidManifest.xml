@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Только два разрешения. Геолокация/камера/микрофон не запрашиваются. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:name=".App"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
+        android:theme="@style/Theme.PB">
+
+        <!-- Safe Browsing ходит через Google мимо прокси профиля — отключаем. -->
+        <meta-data android:name="android.webkit.WebView.EnableSafeBrowsing" android:value="false" />
+        <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|layoutDirection"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Диагностика WebView живёт в отдельном процессе: главный процесс WebView не создаёт вообще. -->
+        <activity
+            android:name=".slot.DiagnosticsActivity"
+            android:process=":diag"
+            android:exported="false"
+            android:label="@string/diag_title"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density" />
+
+        <!-- По одному процессу на слот профиля. Именно отдельные Activity-классы, не alias. -->
+        <activity
+            android:name=".slot.BrowserSlot0Activity"
+            android:process=":slot0"
+            android:taskAffinity="${applicationId}.slot0"
+            android:launchMode="singleTask"
+            android:exported="false"
+            android:label="@string/slot_label"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|layoutDirection|navigation"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".slot.BrowserSlot1Activity"
+            android:process=":slot1"
+            android:taskAffinity="${applicationId}.slot1"
+            android:launchMode="singleTask"
+            android:exported="false"
+            android:label="@string/slot_label"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|layoutDirection|navigation"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".slot.BrowserSlot2Activity"
+            android:process=":slot2"
+            android:taskAffinity="${applicationId}.slot2"
+            android:launchMode="singleTask"
+            android:exported="false"
+            android:label="@string/slot_label"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|layoutDirection|navigation"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".slot.BrowserSlot3Activity"
+            android:process=":slot3"
+            android:taskAffinity="${applicationId}.slot3"
+            android:launchMode="singleTask"
+            android:exported="false"
+            android:label="@string/slot_label"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|layoutDirection|navigation"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".slot.BrowserSlot4Activity"
+            android:process=":slot4"
+            android:taskAffinity="${applicationId}.slot4"
+            android:launchMode="singleTask"
+            android:exported="false"
+            android:label="@string/slot_label"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|layoutDirection|navigation"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".slot.BrowserSlot5Activity"
+            android:process=":slot5"
+            android:taskAffinity="${applicationId}.slot5"
+            android:launchMode="singleTask"
+            android:exported="false"
+            android:label="@string/slot_label"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|layoutDirection|navigation"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".slot.BrowserSlot6Activity"
+            android:process=":slot6"
+            android:taskAffinity="${applicationId}.slot6"
+            android:launchMode="singleTask"
+            android:exported="false"
+            android:label="@string/slot_label"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|layoutDirection|navigation"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".slot.BrowserSlot7Activity"
+            android:process=":slot7"
+            android:taskAffinity="${applicationId}.slot7"
+            android:launchMode="singleTask"
+            android:exported="false"
+            android:label="@string/slot_label"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|layoutDirection|navigation"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".slot.BrowserSlot8Activity"
+            android:process=":slot8"
+            android:taskAffinity="${applicationId}.slot8"
+            android:launchMode="singleTask"
+            android:exported="false"
+            android:label="@string/slot_label"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|layoutDirection|navigation"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".slot.BrowserSlot9Activity"
+            android:process=":slot9"
+            android:taskAffinity="${applicationId}.slot9"
+            android:launchMode="singleTask"
+            android:exported="false"
+            android:label="@string/slot_label"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|layoutDirection|navigation"
+            android:windowSoftInputMode="adjustResize" />
+
+        <provider
+            android:name=".data.ConfigProvider"
+            android:authorities="${applicationId}.config"
+            android:exported="false" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>
