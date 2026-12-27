@@ -11,25 +11,41 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
-      - run: npm install
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
 
-      - run: npm run build
+      - name: Build web app
+        run: npm run build
+
+      - name: Check Capacitor config
+        id: cap
+        run: |
+          if [ -f capacitor.config.ts ] || [ -f capacitor.config.json ]; then
+            echo "has=true" >> $GITHUB_OUTPUT
+          else
+            echo "has=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Sync Capacitor
+        if: steps.cap.outputs.has == 'true'
+        run: npx cap sync android
 
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
-      - uses: android-actions/setup-android@v3
+      - name: Accept Android licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
 
-      - run: npx cap sync android
-
-      - run: chmod +x android/gradlew
-
-      - working-directory: android
-        run: ./gradlew assembleDebug
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
