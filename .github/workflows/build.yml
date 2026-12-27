@@ -1,3 +1,13 @@
+name: Restore Gradle wrapper jar
+        working-directory: android
+        run: |
+          mkdir -p gradle/wrapper
+          if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
+            curl -fsSL -o gradle/wrapper/gradle-wrapper.jar \
+              https://raw.githubusercontent.com/gradle/gradle/v8.10.2/gradle/wrapper/gradle-wrapper.jar
+          fi
+          ls -la gradle/wrapper
+
 name: Build APK
 
 on:
